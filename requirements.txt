@@ -1,0 +1,6 @@
+faster-whisper
+kokoro
+sounddevice
+numpy
+torch
+omegaconf

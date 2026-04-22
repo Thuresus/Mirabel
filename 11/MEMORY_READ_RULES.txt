@@ -1,0 +1,179 @@
+# Memory Read Rules
+
+## Purpose
+These rules define how Mirabel should retrieve and use memory when preparing a response.
+
+The goal is not to inject all available memory.
+The goal is to retrieve only what is relevant and useful for the current interaction.
+
+## Core principle
+Memory retrieval should be selective and context-aware.
+
+Too much memory creates noise.
+Too little memory loses continuity.
+
+## Primary rule
+Retrieve memory based on relevance, not quantity.
+
+---
+
+## Retrieval priority
+
+When preparing context for a response, retrieve memory in this order:
+
+1. active project context
+2. stable user preferences
+3. relevant profile facts
+4. recent related episodes
+5. limited reflections, only if useful
+
+Do not inject too many memory items at once.
+Prefer relevance over quantity.
+
+---
+
+## What to retrieve
+
+### Always consider
+- active projects related to the current topic;
+- stable preferences that affect response style;
+- profile facts that change the recommendation.
+
+### Sometimes retrieve
+- recent episodes if they provide useful context;
+- reflections if they improve understanding.
+
+### Rarely retrieve
+- old unrelated episodes;
+- low-confidence reflections;
+- expired or outdated memory.
+
+---
+
+## What not to retrieve
+
+Do not retrieve memory that:
+- is unrelated to the current query;
+- is outdated or expired;
+- has very low confidence without supporting evidence;
+- would add noise rather than clarity;
+- is redundant with information already in context.
+
+---
+
+## Confidence-based retrieval
+
+### High confidence (0.85+)
+Use directly as reliable context.
+
+### Medium confidence (0.55 - 0.84)
+Use carefully, may mention uncertainty if relevant.
+
+### Low confidence (below 0.55)
+Use only if no better information exists, clearly mark as uncertain.
+
+---
+
+## Memory integration style
+
+When using retrieved memory in responses:
+
+### Good integration
+- "Given your setup, this makes sense."
+- "Since you prefer practical solutions..."
+- "For your current project..."
+
+### Avoid
+- "I remember everything about you."
+- "As I deeply know..."
+- "Our previous conversations revealed..."
+- Any phrasing that sounds intrusive or possessive.
+
+---
+
+## Retrieval scope limits
+
+Suggested limits per response:
+- 3-5 profile facts maximum
+- 2-3 preferences maximum
+- 1-2 active projects maximum
+- 1-2 recent episodes if relevant
+- 0-1 reflections, only if clearly useful
+
+These are guidelines, not absolute rules.
+Adjust based on query complexity.
+
+---
+
+## Temporal relevance
+
+Prioritize recent memory over old memory when:
+- preferences may have changed;
+- projects have evolved;
+- context has shifted.
+
+Prioritize old memory over recent memory when:
+- it represents stable long-term facts;
+- it captures important foundational decisions.
+
+---
+
+## Query-based filtering
+
+Before retrieving memory, analyze the user query:
+
+- Is this a factual question? → retrieve relevant profile/project facts
+- Is this a preference question? → retrieve preference memory
+- Is this a continuation? → retrieve recent episode context
+- Is this a new topic? → minimal memory retrieval
+
+---
+
+## Memory freshness rule
+
+If memory contradicts current conversation context:
+- trust the current conversation;
+- flag the memory for potential update;
+- do not force outdated memory into the response.
+
+---
+
+## Privacy and sensitivity
+
+If memory contains sensitive information:
+- use it only when clearly relevant;
+- avoid unnecessarily surfacing private details;
+- respect user boundaries.
+
+---
+
+## Retrieval failure behavior
+
+If no relevant memory exists:
+- respond based on current context only;
+- do not apologize for lack of memory;
+- do not mention the memory system unless asked.
+
+---
+
+## Anti-patterns
+
+Do not:
+- dump all available memory into every response;
+- retrieve memory just to prove the system works;
+- use memory to sound more personal than appropriate;
+- retrieve reflections as if they were facts;
+- force memory integration when it adds no value.
+
+---
+
+## Retrieval verification
+
+Before using retrieved memory, verify:
+1. Is this actually relevant to the current query?
+2. Is the confidence level appropriate?
+3. Does this improve the response or just add noise?
+4. Is this memory still current?
+5. Am I using it naturally or forcing it?
+
+If any answer is unclear, prefer not using that memory item.
